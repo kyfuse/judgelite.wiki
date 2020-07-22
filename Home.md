@@ -1,5 +1,5 @@
 Welcome to the JudgeLite wiki!
 
 Here are some helpful pages to get started:
-* Setup Instructions
+* [Setup Instructions](https://github.com/Giantpizzahead/judgelite/wiki/Setup-Instructions)
 * API Reference
