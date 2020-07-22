@@ -2,7 +2,7 @@ JudgeLite was designed to be as **simple to use** as possible. Because of this, 
 
 ## Installation (Linux)
 
-1. [Install Docker](https://docs.docker.com/engine/install/) by following the instructions on the linked page. If you aren't comfortable with the command line, there is a [convenience script](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script) available as well.
+1. [Install Docker](https://docs.docker.com/engine/install/) by following the instructions on the linked page. If you aren't comfortable with the command line, there is also a [convenience script](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script) available.
 2. Make a new empty directory somewhere (this is where JudgeLite's data will be stored).
 3. Download the `run_judgelite.sh` script from the latest release.
 ```sh
