@@ -6,7 +6,7 @@ JudgeLite was designed to be as **simple to use** as possible. Because of this, 
 2. Make a new empty directory somewhere (this is where JudgeLite's data will be stored).
 3. Download the `run_judgelite.sh` script from the latest release by running the below command.
 ```sh
-$ curl -O https://raw.githubusercontent.com/Giantpizzahead/judgelite/v0.2.1/run_judgelite.sh
+$ curl -O https://raw.githubusercontent.com/Giantpizzahead/judgelite/master/run_judgelite.sh
 ```
 4. Execute the `run_judgelite.sh` script as the superuser by running the below command. You may have to wait a few minutes for the script to complete.
 ```sh
