@@ -1,4 +1,106 @@
-(Note: The below information is not that comprehensive, and it may be a little bit out of date. This Wiki page will be updated soon to fix this.)
+Most of the API calls return **JSON** data. Some require the **secret key** to be used (like submitting code); this secret key is defined in the environment variables (see <a href="https://github.com/Giantpizzahead/judgelite/wiki/Setup-Instructions">Setup Instructions</a>). Others do not need this key (like getting the list of problems).
+
+## No Key Required
+
+### GET /api/get_problem_list
+
+Returns the list of problems that have a status of "up" on JudgeLite. This list will be in the following format:
+```json
+{
+  "groups": [
+    {
+      "id": "test_group",
+      "name": "A Test Group",
+      "problems": [
+        {
+          "id": "test1",
+          "name": "Test Problem #1",
+          "difficulty": "Beginner",
+          "blurb": "The first test problem",
+        }
+      ]
+    }
+  ]
+}
+```
+There may be multiple problems in a group, and there can be multiple groups as well.
+
+Here is a list of the fields in a group:
+* **id** - The ID of the group.
+* **name** - The name of the group.
+* **problems** - An array of problems that are in the current group.
+
+Here is a list of the fields in a problem:
+* **id** - The ID of the problem.
+* **name** - The name of the problem.
+* **difficulty** - The difficulty of the problem. If the problem doesn't have a difficulty value, this field will be an empty string.
+* **blurb** - A short description of the problem.
+
+***
+
+### GET /api/get_problem_info/<problem_id>
+
+Gets the problem info of the problem with ID <problem_id> (this is a parameter you'll have to fill in). For example, a GET request sent to **/api/get_problem_info/test1** could return:
+```json
+{
+  "id": "test1",
+  "name": "Test Problem #1",
+  "difficulty": "Beginner",
+  "max_score": 100,
+  "memory_limit": 64,
+  "time_limit": 2,
+  "statement": "<p>The problem statement should go here.</p>",
+  "bonus": "<p>The bonus problem statement should go here (if there is a bonus).</p>",
+  "hints": "<p>A helpful hint should go here.</p>"
+}
+```
+
+Here is a list of the fields returned:
+* **id** - The ID of the problem.
+* **name** - The name of the problem.
+* **difficulty** - The difficulty of the problem. If the problem doesn't have a difficulty value, this field will be an empty string.
+* **max_score** - The max score that could be achieved by solving this problem (not including bonus).
+* **memory_limit** - The memory limit for this problem.
+* **time_limit** - The time limit for this problem. (This is x1.5 for Java, x2 for Python).
+* **statement** - The problem statement, formatted in HTML and <a href="https://www.mathjax.org/" target="_blank">MathJax</a>. If no problem statement is found, this field will be "No problem statement available.".
+* **bonus** - The bonus problem statement, formatted in HTML and MathJax. If no bonus problem statement is found, this field will be "No bonus available.".
+* **hints** - The hints for this problem, formatted in HTML and MathJax. If no hints are found, this field will be "No hints available.".
+
+**Warning:** If you try to get the problem info of a problem that doesn't exist (or the problem does not have a status of "up"), this API request will instead return the following:
+```json
+{
+  "error": "Invalid problem ID!"
+}
+```
+Make sure to account for this in your code.
+
+***
+
+### GET /api/get_status/<job_id>
+
+Gets the status of the submission with the ID of <job_id> (You'll have to fill in this parameter). For example, a GET request sent to **/api/get_status/b757deae-318b-4cdb-b8c8-81e2732ae65c** could return:
+```json
+{
+  "status": "done",
+  "final_score": 20,
+  "max_score": 100,
+  "score": [20, 0],
+  "is_bonus": [0, 1],
+  "subtasks": [
+    [
+      ["AC", 10, 3.4],
+      ["WA", 183, 11.7],
+      ["TLE", 2000, 59.5],
+      ["MLE", 505, 256.0],
+      ["RE", 293, 121.9]
+    ],
+    [
+      ["WA", 10, 4.2],
+      ["SK", 0, 0]
+    ]
+  ]
+}
+```
 
 To submit code, send a **POST** request to **/api/submit** with the content type **multipart/form-data**. Include the following fields:
 
