@@ -1,6 +1,6 @@
 Now that you've got JudgeLite up and running (if you haven't yet, see the [Setup Instructions](https://github.com/Giantpizzahead/judgelite/wiki/Setup-Instructions)), it's time to create some problems to submit to! Let's take a look at the format used to store the problems in JudgeLite.
 
-If you just want to get your hands dirty, and figure stuff out as you go, there is a **template_problem_info** directory on Github. This directory contains everything you need to start making problems in JudgeLite. It also includes a base problem that you can easily copy to create a new problem. Feel free to start making problems using that directory (take a look at this guide if there's something you would like more info about).
+If you just want to get your hands dirty, and figure stuff out as you go, there is a **template_problem_info** directory on Github. This directory contains everything you need to start making problems in JudgeLite. It also includes a base problem that you can easily copy to create a new problem, along with a convenient upload script to send your problems to JudgeLite! Feel free to start making problems using that directory (take a look at this guide if there's something you would like more info about).
 
 ## General Structure
 
