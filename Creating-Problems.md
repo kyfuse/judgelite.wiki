@@ -1,1 +1,1 @@
-(This wiki page will be filled in later. For now, take a look at the **sample** problem in the **sample_problem_info** directory: It has a README.txt file explaining how to create problems, along with a self-documented info.yml file.)
+(This wiki page will be filled in later. For now, take a look at the **sample** problem in the **sample_problem_info** directory: It has a README.txt file explaining how to create problems, along with a self-documented info.yml file. It's recommended to use the **template_problem_info** as a starting point when creating problems.)
