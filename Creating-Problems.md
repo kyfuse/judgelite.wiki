@@ -70,7 +70,9 @@ The **info.yml file** (described below) contains important info about the proble
 
 The statement.md, bonus.md, and hints.md files are optional (you could choose to only use JudgeLite for judging purposes, and handle the problem statements somewhere else). If included, they will be loaded by JudgeLite / returned as part of the info for this problem (see [API Reference](https://github.com/Giantpizzahead/judgelite/wiki/API-Reference)). These files can be written in [Markdown](https://www.markdownguide.org/).
 
-The subtask folder contains all the subtasks for a problem (described in more detail later).
+The subtask folder contains all the subtasks for a problem. If you've never used subtasks before, subtasks are a nice way to organize test cases into separate groups, allowing you to control the exact amount of partial credit given for solutions. For example, you could have a small subtask worth 30 points that accepts sub-optimal solutions, and a large subtask worth 70 points.
+
+Each subtask should be in its own folder. These subtasks should have a bunch of test cases, with a **.in** and a **.out** file for each test case. In order for JudgeLite to load and run a test case, the .in and .out files should have the same filename (for example, hello.in and hello.out). Test cases are run in alphabetical order, while subtasks are run in an order that's defined in the info.yml file (explained in detail below).
 
 ### info.yml
 
@@ -96,7 +98,7 @@ subtasks:
 An info.yml file has the following fields:
 
 * **problem_id** - The ID of the problem. This should match the name of the directory that contains this problem.
-* **problem_name** - The name of the problem.
+* **problem_name** - The name of the problem. This doesn't have to match the name given in the problems.yml file, but it's highly recommended to keep them the same.
 * **difficulty** (Optional) - The difficulty of the problem. You can decide how you'd like to use this, but we use the difficulties "Beginner", "Intermediate", and "Advanced".
 * **time_limit** - The time limit of the problem (in seconds).
 * **memory_limit** - The memory limit of the problem (in megabytes).
@@ -104,5 +106,33 @@ An info.yml file has the following fields:
   * **minimum** - The minimum score out of all test cases in a subtask is used (all or nothing). If one test case fails in a subtask, the rest are immediately skipped (there would be no reason to continue anyways).
   * **average_stop** - The score for each test case is averaged out to determine the points for each subtask (partial credit). The judge will stop on the first failed test in a subtask (the rest are skipped / treated with a score of 0). This keeps the judge from getting blocked up with submissions that TLE.
   * **average** - The score for each test case is averaged out to determine the points for each subtask (partial credit). The judge will not stop early when evaluating a subtask. Be warned: This could cause the judge to get backed up if there are too many test cases!
+* **checker** - The checker used to judge a submission's output. This can be one of the following options:
+  * **diff** - Compares the program output with the answer using [diff](https://linux.die.net/man/1/diff), ignoring carriage returns and differences in spacing. Produces a 0 or 1 score depending on whether the outputs match.
+  * **custom** - (WIP)
+* **max_score** - The maximum score that can be received by solving this problem, not including bonus points. This value could be completely arbitrary if you wanted it to be.
+* **fill_missing_output** (Optional) - Set this field to true to fill in .out files if they are missing when you submit a program. This is useful for automatically generating output files to test cases. This will not overwrite any existing output files. MAKE SURE YOUR CODE IS CORRECT BEFORE USING THIS!!!
+* **subtasks** - A list of subtasks that will be run when a submission is judged. This is explained in detail below.
 
-(This wiki page will be filled in later. For now, take a look at the **sample** problem in the **sample_problem_info** directory: It has a README.txt file explaining how to create problems, along with a self-documented info.yml file. It's recommended to use the **template_problem_info** as a starting point when creating problems.)
+The subtasks field contains a list of subtasks that JudgeLite will run when a submission is judged. An individual subtask has the following fields:
+
+* **name** - The name of the subtask. This must match the directory name (so JudgeLite can find the subtask).
+* **score** - The number of points the subtask is worth.
+* **num_samples** (Optional) - The number of sample cases in this subtask (only needed if the subtask has samples). If the program does not get accepted on samples, the rest of the subtask will be skipped. Using this attribute saves valuable time when people accidentally submit completely wrong programs. (This only has a noticeable effect on the "average" scoring method, but it's best to include it anyway).
+* **is_bonus** (Optional) - Set this field to true to mark a subtask as a bonus subtask.
+* **depends_on** (Optional) - This field allows you to specify a list of subtasks that need to be "solved" (non-zero score) in order to run this one. This allows JudgeLite to skip unneeded subtasks, saving valuable time.
+
+## Helpful Tips
+
+This is a list of helpful things to know when designing problems.
+
+* Keeping a **solutions** and a **misc** folder could be pretty useful when creating problems, since it allows you to stay organized. The misc folder could contain things like testcase generators and solution explanations.
+* Since test cases are run in alphabetical order, it's recommended to use a numbering system for the test names. You can add a description for each test case by putting it after the number (01_desc.in).
+* In general, test cases should be ordered in (roughly) increasing difficulty / size.
+* The idea behind bonus subtasks is to give something for experienced programmers to strive for, while also not discouraging newcomers with overly hard subtasks. This is why the results from bonus subtasks are separated from the regular results (our client side code actually hides bonus results unless the submitter got at least one bonus test correct).
+* Try not to use the "average" grading method when you have lots of test cases, as that could slow down the system. If you do use that grading method, make sure to use the num_samples and depends_on fields to lower the amount of TLEs a wrong program could receive.
+
+***
+
+If anything in this wiki page seems unclear, please file a short issue on Github so the documentation can be improved.
+
+Have fun creating problems, and thank you for using JudgeLite! ❤️ 
