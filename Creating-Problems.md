@@ -2,6 +2,8 @@ Now that you've got JudgeLite up and running (if you haven't yet, see the [Setup
 
 If you just want to get your hands dirty, and figure stuff out as you go, there is a **template_problem_info** directory on Github. This directory contains everything you need to start making problems in JudgeLite. It also includes a base problem that you can easily copy to create a new problem, along with a convenient upload script to send your problems to JudgeLite! Feel free to start making problems using that directory (take a look at this guide if there's something you would like more info about).
 
+There is also a **sample_problem_info** directory on Github. This directory contains example problems that demonstrate the features mentioned in this wiki page.
+
 ## General Structure
 
 All the problems you create will be stored in the **problem_info** directory (automatically created when you run JudgeLite for the first time). JudgeLite stores problems in a simple directory structure. Here is a sample structure:
