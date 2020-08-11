@@ -2,7 +2,7 @@ Now that you've got JudgeLite up and running (if you haven't yet, see the [Setup
 
 If you just want to get your hands dirty, and figure stuff out as you go, there is a **template_problem_info** directory on Github. This directory contains everything you need to start making problems in JudgeLite. It also includes a base problem that you can easily copy to create a new problem. Feel free to start making problems using that directory (take a look at this guide if there's something you would like more info about).
 
-# General Structure
+## General Structure
 
 All the problems you create will be stored in the **problem_info** directory (automatically created when you run JudgeLite for the first time). JudgeLite stores problems in a simple directory structure. Here is a sample structure:
 
@@ -14,7 +14,7 @@ All the problems you create will be stored in the **problem_info** directory (au
 
 So, the problem_info directory contains a **problems.yml** file (described below), along with a bunch of problems (each problem is contained in one folder).
 
-## problems.yml
+### problems.yml
 
 Every problem is contained in its own folder. There is also a problems.yml file, which contains info about all the problems (in [YAML](https://yaml.org/) format). JudgeLite will read this file in order to determine which problems to load. Here is a sample problems.yml file:
 ```yaml
@@ -49,7 +49,7 @@ Each problem will have the following fields:
 * **blurb** (Optional) - A brief description of the problem (or just some flavor text).
 * **difficulty** (Optional) - The difficulty of the problem. You can decide how you'd like to use this, but we use the difficulties "Beginner", "Intermediate", and "Advanced".
 
-# Problem Structure
+## Problem Structure
 
 Every problem in JudgeLite is self-contained in a folder. Here is a sample problem structure:
 
@@ -72,7 +72,7 @@ The statement.md, bonus.md, and hints.md files are optional (you could choose to
 
 The subtask folder contains all the subtasks for a problem (described in more detail later).
 
-## info.yml
+### info.yml
 
 The info.yml file contains useful information about a problem. It is loaded by JudgeLite to determine things like the time and memory limits, along with which subtasks to run. Here is a sample info.yml file:
 ```yaml
