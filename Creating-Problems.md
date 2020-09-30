@@ -110,7 +110,7 @@ An info.yml file has the following fields:
   * **average** - The score for each test case is averaged out to determine the points for each subtask (partial credit). The judge will not stop early when evaluating a subtask. Be warned: This could cause the judge to get backed up if there are too many test cases!
 * **checker** - The checker used to judge a submission's output. This can be one of the following options:
   * **diff** - Compares the program output with the answer using [diff](https://linux.die.net/man/1/diff), ignoring carriage returns and differences in spacing. Produces a 0 or 1 score depending on whether the outputs match.
-  * **custom** - (WIP)
+  * **custom** - Uses a custom checker to produce a score for the program output. This score could be binary (0 or 1), or it could be a floating point number. See the [Custom Checkers](https://github.com/Giantpizzahead/judgelite/wiki/Custom-Checkers) wiki page for details on how to use a custom checker.
 * **max_score** - The maximum score that can be received by solving this problem, not including bonus points. This value could be completely arbitrary if you wanted it to be.
 * **fill_missing_output** (Optional) - Set this field to true to fill in .out files if they are missing when you submit a program. This is useful for automatically generating output files to test cases. This will not overwrite any existing output files. MAKE SURE YOUR CODE IS CORRECT BEFORE USING THIS!!!
 * **subtasks** - A list of subtasks that will be run when a submission is judged. This is explained in detail below.
