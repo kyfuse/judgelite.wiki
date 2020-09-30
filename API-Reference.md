@@ -209,7 +209,7 @@ Note that this is **not JSON data**! This is the only API call that does not ret
 This API call will submit code to JudgeLite. In your POST request, make sure the content type is **multipart/form-data**. Then, include the following fields:
 
 * **problem_id** - The ID of the problem that this submission is targeted at.
-* **username** - The username of the person who is submitting the code. If you don't need usernames, just set this to something like "guest".
+* **username** - The username of the person who is submitting the code. If you don't want JudgeLite to record this submission (it also won't send a webhook), use **DO_NOT_TRACK** as the username.
 * **type** - The language that the code is written in. Should be one of "java", "cpp", or "python".
 * **code** - The file containing the submission's source code. Note that this is an actual *file*, not just a string representing the source code.
 * **secret_key** - The secret key that is set using JudgeLite's SECRET_KEY environment variable. This makes sure that only servers you control can actually submit code.
