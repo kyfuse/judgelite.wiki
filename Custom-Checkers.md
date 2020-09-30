@@ -1,0 +1,1 @@
+This wiki page will be filled in later. For now, take a look at the **test6** problem in the **sample_problem_info** directory to see a working example of a custom checker.
