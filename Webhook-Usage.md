@@ -13,5 +13,6 @@ The POST requests that JudgeLite sends will have the following fields:
 * **secret_key** - The secret key that is defined in the SECRET_KEY environment variable. This field can be used to verify that JudgeLite sent the POST request (and not a malicious user).
 * **problem_id** - The problem ID that the submission was for.
 * **username** - The username of the person who made this submission.
+* **verdict** - The verdict that the submission received. Will be one of "AC*" (accepted + got some bonus), "AC", "WA", "RE", "TLE", or "MLE".
 * **score** - The score that the submission received.
 * **job_id** - The job ID of the submission (can be used to get more detailed submission info, see the [API Reference](https://github.com/Giantpizzahead/judgelite/wiki/API-Reference)).
